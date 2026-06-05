@@ -156,7 +156,14 @@ with seven values for the single command tool. The launch-controlled arms use
 motor_joints = joint_direction_matrix @ logical_joints + joint_zero_offset
 ```
 
-Default is identity. To flip joint 2 only:
+Default launch directions are:
+
+```text
+left_joint_direction_matrix  = [1,1,1,1,1,1,1]
+right_joint_direction_matrix = [-1,1,-1,1,-1,-1,-1]
+```
+
+To flip joint 2 only:
 
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \

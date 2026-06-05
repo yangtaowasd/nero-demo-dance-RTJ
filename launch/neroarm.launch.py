@@ -17,6 +17,8 @@ IDENTITY_MATRIX = (
     "0.0,0.0,0.0,0.0,0.0,0.0,1.0]"
 )
 
+LEFT_DIRECTION_MATRIX = "[1,1,1,1,1,1,1]"
+RIGHT_DIRECTION_MATRIX = "[-1,1,-1,1,-1,-1,-1]"
 ZERO_OFFSET = "[0.0,0.0,0.0,0.0,0.0,0.0,0.0]"
 
 MOUNTS = {
@@ -210,8 +212,8 @@ def generate_launch_description():
         DeclareLaunchArgument("right_command_topic", default_value="/right/neroarm/command_joints"),
         DeclareLaunchArgument("left_status_topic", default_value="/left/neroarm/status_joints"),
         DeclareLaunchArgument("right_status_topic", default_value="/right/neroarm/status_joints"),
-        DeclareLaunchArgument("left_joint_direction_matrix", default_value=IDENTITY_MATRIX),
-        DeclareLaunchArgument("right_joint_direction_matrix", default_value=IDENTITY_MATRIX),
+        DeclareLaunchArgument("left_joint_direction_matrix", default_value=LEFT_DIRECTION_MATRIX),
+        DeclareLaunchArgument("right_joint_direction_matrix", default_value=RIGHT_DIRECTION_MATRIX),
         DeclareLaunchArgument("left_joint_zero_offset", default_value=ZERO_OFFSET),
         DeclareLaunchArgument("right_joint_zero_offset", default_value=ZERO_OFFSET),
         DeclareLaunchArgument("dance_group", default_value="1"),
