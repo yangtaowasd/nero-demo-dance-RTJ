@@ -47,6 +47,8 @@ Common parameters:
 - `side:=left` or `side:=right` when `dual:=false`
 - `dance:=true` to start the dance node
 - `dance_group:=1` for the normal dance, `dance_group:=2` for wotagei
+- `dance_group:=3` for mechanical bow/orbit/fold motions
+- `dance_group:=4` for low `j2 < 0` under-scoop motions
 - `execute_motion:=false` for real-arm dry-run, `execute_motion:=true` for real motion
 
 Show both arms in RViz simulation:
@@ -67,6 +69,18 @@ Use dance group 2 for wotagei:
 ros2 launch neroarm_control neroarm.launch.py mode:=sim dual:=true dance:=true dance_group:=2
 ```
 
+Use dance group 3 for mechanical bow/orbit/fold motions:
+
+```bash
+ros2 launch neroarm_control neroarm.launch.py mode:=sim dual:=true dance:=true dance_group:=3
+```
+
+Use dance group 4 for low `j2 < 0` under-scoop motions:
+
+```bash
+ros2 launch neroarm_control neroarm.launch.py mode:=sim dual:=true dance:=true dance_group:=4
+```
+
 Faster or slower, or set each key action duration:
 
 ```bash
@@ -85,10 +99,10 @@ The current dance group number is also published:
 ros2 topic echo /neroarm_dance/group_id
 ```
 
-Make wrist joints `j5` to `j7` more dramatic:
+Adjust wrist joints `j5` to `j7`. Smaller values make wrist motion calmer:
 
 ```bash
-ros2 launch neroarm_control neroarm.launch.py dance:=true wrist_scale:=1.3
+ros2 launch neroarm_control neroarm.launch.py dance:=true wrist_scale:=0.65
 ```
 
 The dance subtracts `45` degrees from `j2` before physical-limit clamping:
@@ -213,4 +227,13 @@ ros2 launch neroarm_control neroarm.launch.py \
   mode:=real dual:=true dance:=true \
   left_can_interface:=can0 right_can_interface:=can1 \
   dance_group:=2 execute_motion:=true max_command_delta:=0.10
+```
+
+Run the low `j2 < 0` group on the real arms:
+
+```bash
+ros2 launch neroarm_control neroarm.launch.py \
+  mode:=real dual:=true dance:=true \
+  left_can_interface:=can0 right_can_interface:=can1 \
+  dance_group:=4 execute_motion:=true max_command_delta:=0.10
 ```

@@ -217,7 +217,7 @@ def generate_launch_description():
         DeclareLaunchArgument("dance_group", default_value="1"),
         DeclareLaunchArgument("speed_scale", default_value="1.0"),
         DeclareLaunchArgument("action_duration", default_value="1.0"),
-        DeclareLaunchArgument("wrist_scale", default_value="1.15"),
+        DeclareLaunchArgument("wrist_scale", default_value="0.65"),
         DeclareLaunchArgument("j2_offset_deg", default_value="-45.0"),
         DeclareLaunchArgument("publish_rate", default_value="30.0"),
         DeclareLaunchArgument("mirror_right", default_value="true"),

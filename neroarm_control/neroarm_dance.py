@@ -20,39 +20,63 @@ def smoothstep(x):
 
 
 GROUP_1_KEYFRAMES = [
-    ("ready", 0.7, [0, 90, 0, 5, 0, 0, 0]),
-    ("overhead_raise_right", 0.45, [-109, 125, -95, 85, -95, 58, 90]),
-    ("overhead_hold", 0.45, [-109, 125, -95, 85, -100, 58, 90]),
-    ("overhead_snap", 0.45, [-109, 125, -95, 85, -100, 58, 90]),
-    ("cross_cut", 0.45, [-80, 132, -80, 104, -140, 52, 88]),
-    ("reverse_sweep", 0.55, [-70, 108, 84, 64, -150, 55, 90]),
-    ("front_cut", 0.55, [72, 72, -84, 92, 150, -35, -90]),
-    ("low_uchi", 0.45, [20, 90, -118, -12, 140, -43, -70]),
-    ("high_snap", 0.45, [35, 55, 135, 122, -120, 58, 70]),
-    ("finish_left", 0.6, [-58, 95, -28, 35, 155, 20, -88]),
-    ("finish_right", 0.6, [58, 96, 28, 76, -155, -20, 88]),
-    ("ready_reset", 0.7, [0, 90, 0, 5, 0, 0, 0]),
+    ("ready", 0.7, [0, 90, 0, 0, 0, 0, 0]),
+    ("overhead_raise_right", 0.45, [-109, 125, -95, 85, -65, 35, 55]),
+    ("overhead_hold", 0.45, [-109, 125, -95, 85, -70, 35, 55]),
+    ("overhead_snap", 0.45, [-109, 125, -95, 85, -70, 35, 55]),
+    ("reverse_sweep", 0.55, [-70, 108, 84, 64, -90, 35, 55]),
+    ("front_cut", 0.55, [72, 72, -84, 92, 90, -28, -55]),
+    ("low_uchi", 0.45, [20, 90, -118, -12, 85, -30, -45]),
+    ("high_snap", 0.45, [35, 55, 135, 122, -75, 35, 45]),
+    ("finish_left", 0.6, [-58, 95, -28, 35, 95, 16, -55]),
+    ("finish_right", 0.6, [58, 96, 28, 76, -95, -16, 55]),
+    ("ready_reset", 0.7, [0, 90, 0, 0, 0, 0, 0]),
 ]
 
 GROUP_2_KEYFRAMES = [
-    ("wota_ready", 0.7, [0, 90, 0, 5, 0, 0, 0]),
-    ("romance_up_right", 0.45, [-109, 125, -95, 85, -95, 58, 90]),
-    ("romance_hold", 0.45, [-109, 125, -95, 85, -100, 58, 90]),
-    ("romance_snap", 0.45, [-109, 125, -95, 85, -100, 58, 90]),
-    ("overhead_cross", 0.45, [-80, 132, -80, 104, -140, 52, 88]),
-    ("reverse_blade", 0.55, [-70, 108, 84, 64, -150, 55, 90]),
-    ("front_thrust", 0.55, [72, 72, -84, 92, 150, -35, -90]),
-    ("low_scoop", 0.45, [20, 52, -118, -12, 140, -43, -70]),
-    ("high_snap", 0.45, [35, 55, 135, 122, -120, 58, 70]),
-    ("thunder_left", 0.6, [-58, 95, -28, 35, 155, 20, -88]),
-    ("thunder_right", 0.6, [58, 96, 28, 76, -155, -20, 88]),
-    ("wota_reset", 0.7, [0, 90, 0, 5, 0, 0, 0]),
+    ("wota_ready", 0.7, [0, 90, 0, 0, 0, 0, 0]),
+    ("romance_up_right", 0.45, [-109, 125, -95, 85, -65, 35, 55]),
+    ("romance_hold", 0.45, [-109, 125, -95, 85, -70, 35, 55]),
+    ("romance_snap", 0.45, [-109, 125, -95, 85, -70, 35, 55]),
+    ("reverse_blade", 0.55, [-70, 108, 84, 64, -90, 35, 55]),
+    ("front_thrust", 0.55, [72, 72, -84, 92, 90, -28, -55]),
+    ("low_scoop", 0.45, [20, 52, -118, -12, 85, -30, -45]),
+    ("high_snap", 0.45, [35, 55, 135, 122, -75, 35, 45]),
+    ("thunder_left", 0.6, [-58, 95, -28, 35, 95, 16, -55]),
+    ("thunder_right", 0.6, [58, 96, 28, 76, -95, -16, 55]),
+    ("wota_reset", 0.7, [0, 90, 0, 0, 0, 0, 0]),
+]
+
+GROUP_3_KEYFRAMES = [
+    ("mechanical_ready", 0.7, [0, 90, 0, 5, 0, 0, 0]),
+    ("outside_bow", 0.55, [0, 96, 0, 32, 18, 6, 8]),
+    ("outside_fold_left", 0.55, [58, 98, 62, 30, 24, 10, -10]),
+    ("outside_orbit_left", 0.55, [88, 92, 42, 12, 28, 8, 14]),
+    ("outside_orbit_right", 0.55, [-88, 92, -42, 12, -28, -8, -14]),
+    ("outside_fold_right", 0.55, [-58, 98, -62, 30, -24, -10, 10]),
+    ("outside_peek", 0.55, [0, 104, 55, 54, 20, 8, 12]),
+    ("outside_close", 0.55, [0, 96, -55, 12, 18, -8, -12]),
+    ("mechanical_reset", 0.7, [0, 90, 0, 0, 0, 0, 0]),
+]
+
+GROUP_4_KEYFRAMES = [
+    ("negative_ready", 0.7, [0, 90, 0, 0, 0, 0, 0]),
+    ("under_scoop_center", 0.55, [0, 34, 0, -20, 12, 6, 8]),
+    ("under_scoop_left", 0.55, [70, 32, -55, -26, 22, 8, -10]),
+    ("floor_wave_left", 0.55, [105, 30, 35, -42, 26, 10, 12]),
+    ("under_scoop_right", 0.55, [-70, 32, 55, -26, -22, -8, 10]),
+    ("floor_wave_right", 0.55, [-105, 30, -35, -42, -26, -10, -12]),
+    ("negative_cross", 0.55, [0, 36, 95, -35, 20, 6, 14]),
+    ("lift_from_under", 0.6, [0, 58, -95, 50, -18, -8, -14]),
+    ("negative_reset", 0.7, [0, 90, 0, 5, 0, 0, 0]),
 ]
 
 DANCE_GROUPS = {
-    0: GROUP_1_KEYFRAMES + GROUP_2_KEYFRAMES,
+    0: GROUP_1_KEYFRAMES + GROUP_2_KEYFRAMES + GROUP_3_KEYFRAMES + GROUP_4_KEYFRAMES,
     1: GROUP_1_KEYFRAMES,
     2: GROUP_2_KEYFRAMES,
+    3: GROUP_3_KEYFRAMES,
+    4: GROUP_4_KEYFRAMES,
 }
 
 
@@ -100,7 +124,7 @@ class NeroArmDance(Node):
         self.declare_parameter("publish_rate", 30.0)
         self.declare_parameter("speed_scale", 1.0)
         self.declare_parameter("action_duration", 1.0)
-        self.declare_parameter("wrist_scale", 1.15)
+        self.declare_parameter("wrist_scale", 0.65)
         self.declare_parameter("j2_offset_deg", -45.0)
         self.declare_parameter("mirror_right", True)
         self.declare_parameter("loop", True)
