@@ -5,7 +5,7 @@ import numpy as np
 
 JOINT_NAMES = [f"joint{i}" for i in range(1, 8)]
 
-# Same Nero physical limits used in demo2v2/position_to_angle_v2.py.
+# Nero physical limits for neroarm_control.
 JOINT_LIMITS_DEG = np.asarray([
     [-157.0, 157.0],
     [-15.0, 190.0],

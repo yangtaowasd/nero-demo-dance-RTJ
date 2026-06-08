@@ -18,7 +18,7 @@ IDENTITY_MATRIX = (
 )
 
 LEFT_DIRECTION_MATRIX = "[1,1,1,1,1,1,1]"
-RIGHT_DIRECTION_MATRIX = "[-1,1,-1,1,-1,-1,-1]"
+RIGHT_DIRECTION_MATRIX = "[1,1,1,1,1,1,1]"
 ZERO_OFFSET = "[0.0,0.0,0.0,0.0,0.0,0.0,0.0]"
 
 MOUNTS = {
@@ -71,12 +71,30 @@ def state_publisher(side):
 
 def common_safety_params():
     return {
-        "safety_enabled": LaunchConfiguration("safety_enabled"),
-        "base_keepout_radius": LaunchConfiguration("base_keepout_radius"),
-        "center_keepout_half_x": LaunchConfiguration("center_keepout_half_x"),
-        "center_keepout_half_y": LaunchConfiguration("center_keepout_half_y"),
-        "center_keepout_z_min": LaunchConfiguration("center_keepout_z_min"),
-        "center_keepout_z_max": LaunchConfiguration("center_keepout_z_max"),
+        "safety_enabled": ParameterValue(
+            LaunchConfiguration("safety_enabled"),
+            value_type=bool,
+        ),
+        "base_keepout_radius": ParameterValue(
+            LaunchConfiguration("base_keepout_radius"),
+            value_type=float,
+        ),
+        "center_keepout_half_x": ParameterValue(
+            LaunchConfiguration("center_keepout_half_x"),
+            value_type=float,
+        ),
+        "center_keepout_half_y": ParameterValue(
+            LaunchConfiguration("center_keepout_half_y"),
+            value_type=float,
+        ),
+        "center_keepout_z_min": ParameterValue(
+            LaunchConfiguration("center_keepout_z_min"),
+            value_type=float,
+        ),
+        "center_keepout_z_max": ParameterValue(
+            LaunchConfiguration("center_keepout_z_max"),
+            value_type=float,
+        ),
     }
 
 
@@ -115,14 +133,38 @@ def driver_node(side):
             "status_topic": LaunchConfiguration(f"{side}_status_topic"),
             "joint_state_topic": f"/{side}/joint_states",
             "can_interface": LaunchConfiguration(f"{side}_can_interface"),
-            "execute_motion": LaunchConfiguration("execute_motion"),
-            "connect_on_start": LaunchConfiguration("connect_on_start"),
-            "auto_enable": LaunchConfiguration("auto_enable"),
-            "speed_percent": LaunchConfiguration("speed_percent"),
-            "max_command_delta": LaunchConfiguration("max_command_delta"),
-            "home_on_shutdown": LaunchConfiguration("home_on_shutdown"),
-            "shutdown_home_timeout": LaunchConfiguration("shutdown_home_timeout"),
-            "shutdown_home_tolerance": LaunchConfiguration("shutdown_home_tolerance"),
+            "execute_motion": ParameterValue(
+                LaunchConfiguration("execute_motion"),
+                value_type=bool,
+            ),
+            "connect_on_start": ParameterValue(
+                LaunchConfiguration("connect_on_start"),
+                value_type=bool,
+            ),
+            "auto_enable": ParameterValue(
+                LaunchConfiguration("auto_enable"),
+                value_type=bool,
+            ),
+            "speed_percent": ParameterValue(
+                LaunchConfiguration("speed_percent"),
+                value_type=int,
+            ),
+            "max_command_delta": ParameterValue(
+                LaunchConfiguration("max_command_delta"),
+                value_type=float,
+            ),
+            "home_on_shutdown": ParameterValue(
+                LaunchConfiguration("home_on_shutdown"),
+                value_type=bool,
+            ),
+            "shutdown_home_timeout": ParameterValue(
+                LaunchConfiguration("shutdown_home_timeout"),
+                value_type=float,
+            ),
+            "shutdown_home_tolerance": ParameterValue(
+                LaunchConfiguration("shutdown_home_tolerance"),
+                value_type=float,
+            ),
             "joint_direction_matrix": ParameterValue(
                 LaunchConfiguration(f"{side}_joint_direction_matrix"),
                 value_type=str,
@@ -147,13 +189,34 @@ def dance_node():
             "right_command_topic": LaunchConfiguration("right_command_topic"),
             "action_id_topic": LaunchConfiguration("action_id_topic"),
             "group_id_topic": LaunchConfiguration("group_id_topic"),
-            "dance_group": LaunchConfiguration("dance_group"),
-            "speed_scale": LaunchConfiguration("speed_scale"),
-            "action_duration": LaunchConfiguration("action_duration"),
-            "wrist_scale": LaunchConfiguration("wrist_scale"),
-            "j2_offset_deg": LaunchConfiguration("j2_offset_deg"),
-            "publish_rate": LaunchConfiguration("publish_rate"),
-            "mirror_right": LaunchConfiguration("mirror_right"),
+            "dance_group": ParameterValue(
+                LaunchConfiguration("dance_group"),
+                value_type=int,
+            ),
+            "speed_scale": ParameterValue(
+                LaunchConfiguration("speed_scale"),
+                value_type=float,
+            ),
+            "action_duration": ParameterValue(
+                LaunchConfiguration("action_duration"),
+                value_type=float,
+            ),
+            "wrist_scale": ParameterValue(
+                LaunchConfiguration("wrist_scale"),
+                value_type=float,
+            ),
+            "j2_offset_deg": ParameterValue(
+                LaunchConfiguration("j2_offset_deg"),
+                value_type=float,
+            ),
+            "publish_rate": ParameterValue(
+                LaunchConfiguration("publish_rate"),
+                value_type=float,
+            ),
+            "mirror_right": ParameterValue(
+                LaunchConfiguration("mirror_right"),
+                value_type=bool,
+            ),
         }],
         condition=IfCondition(LaunchConfiguration("dance")),
     )
@@ -198,7 +261,7 @@ def generate_launch_description():
         DeclareLaunchArgument("side", default_value="left"),
         DeclareLaunchArgument("rviz", default_value="true"),
         DeclareLaunchArgument("dance", default_value="false"),
-        DeclareLaunchArgument("execute_motion", default_value="false"),
+        DeclareLaunchArgument("execute_motion", default_value="true"),
         DeclareLaunchArgument("connect_on_start", default_value="true"),
         DeclareLaunchArgument("auto_enable", default_value="true"),
         DeclareLaunchArgument("speed_percent", default_value="20"),
