@@ -160,8 +160,12 @@ Default launch directions are:
 
 ```text
 left_joint_direction_matrix  = [1,1,1,1,1,1,1]
-right_joint_direction_matrix = [-1,1,-1,1,-1,-1,-1]
+right_joint_direction_matrix = [1,1,1,1,1,1,1]
 ```
+
+`neroarm_dance` mirrors the right arm with `mirror_right:=true` by default, so
+the right arm direction matrix should stay identity unless you are correcting a
+real hardware joint sign.
 
 To flip joint 2 only:
 
