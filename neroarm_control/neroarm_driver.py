@@ -257,7 +257,17 @@ class NeroArmDriver(Node):
             self.arm.move_j(target.astype(float).tolist())
             time.sleep(period)
 
-        self.arm.move_j(motor_home.astype(float).tolist())
+        current = self.read_motor_joints_once()
+        if current is None:
+            current = self.latest_motor_joints
+        if current is not None:
+            max_delta = float(np.max(np.abs(motor_home - current)))
+            if max_delta <= self.shutdown_home_tolerance:
+                self.arm.move_j(motor_home.astype(float).tolist())
+            else:
+                self.get_logger().warning(
+                    f"shutdown home timeout before final target: remaining_delta={max_delta:.3f}"
+                )
         time.sleep(0.3)
 
     def destroy_node(self):
