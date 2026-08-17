@@ -6,6 +6,7 @@
   <description>Nero arm driver and RViz simulation with side-mounted base transforms.</description>
   <maintainer email="yang@todo.todo">yang</maintainer>
   <license>Apache-2.0</license>
+  <license>MIT (vendored agx_arm_urdf assets)</license>
 
   <buildtool_depend>ament_python</buildtool_depend>
 
@@ -16,7 +17,6 @@
   <depend>geometry_msgs</depend>
   <depend>xacro</depend>
 
-  <exec_depend>agx_arm_description</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>joint_state_publisher_gui</exec_depend>
