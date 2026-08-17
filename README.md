@@ -2,11 +2,43 @@
 
 Minimal Nero arm package with:
 
-- Nero URDF + RViz simulation.
+- Vendored Nero URDF, left/right Revo2 hand URDFs, and RViz meshes from the
+  official AgileX `agx_arm_urdf` repository.
 - Same side-mounted base transforms as `demo2v2`.
 - Same Nero physical joint limits as `demo2v2`.
 - A shared `joint_direction_matrix` for simulation and real `move_j` commands.
 - Safe real-arm driver: `execute_motion=false` by default.
+
+## One-click Run
+
+Build the package and start both real arms. The default mapping is left arm on
+`can1`, right arm on `can0`, with physical motion enabled and dance group `0`
+(all dance groups in sequence):
+
+```bash
+./run.sh
+```
+
+Before launching the drivers, the script configures both CAN interfaces at
+`1000000` bit/s using `sudo ip link`. Override the bitrate when necessary:
+
+```bash
+CAN_BITRATE=500000 ./run.sh
+```
+
+> **Warning:** `./run.sh` now controls physical hardware. Clear the arm workspace
+> and confirm the CAN mapping before running it.
+
+Launch arguments can be appended directly. Use `--no-build` to skip rebuilding:
+
+```bash
+./run.sh dance_group:=2
+./run.sh --no-build dual:=false side:=left
+./run.sh mode:=sim execute_motion:=false
+```
+
+The Nero and Revo2 assets are installed by this package, so a separate
+`agx_arm_description` workspace is no longer required.
 
 ## Create And Build
 
@@ -16,13 +48,6 @@ This package is already laid out like a normal ROS 2 Python package:
 cd ~/demo_ws
 colcon build --packages-select neroarm_control
 source install/setup.bash
-```
-
-If RViz cannot find Nero meshes, also source the AGX workspace:
-
-```bash
-source /home/yang/agx_arm_ws/install/setup.bash
-source ~/demo_ws/install/setup.bash
 ```
 
 ## Base Direction
@@ -187,7 +212,7 @@ This connects and reads the arm but will not call `move_j`:
 
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
-  mode:=real dual:=false side:=left left_can_interface:=can0 execute_motion:=false
+  mode:=real dual:=false side:=left left_can_interface:=can1 execute_motion:=false
 ```
 
 Send the same command:
@@ -202,7 +227,7 @@ Dry-run both real arms with the dance program:
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
   mode:=real dual:=true dance:=true \
-  left_can_interface:=can0 right_can_interface:=can1 execute_motion:=false
+  left_can_interface:=can1 right_can_interface:=can0 execute_motion:=false
 ```
 
 ## Real Arm Motion
@@ -211,7 +236,7 @@ Only after RViz and dry-run are correct:
 
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
-  mode:=real dual:=false side:=left left_can_interface:=can0 \
+  mode:=real dual:=false side:=left left_can_interface:=can1 \
   execute_motion:=true max_command_delta:=0.10
 ```
 
@@ -227,7 +252,7 @@ Run the real dual-arm dance after dry-run is correct:
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
   mode:=real dual:=true dance:=true \
-  left_can_interface:=can0 right_can_interface:=can1 \
+  left_can_interface:=can1 right_can_interface:=can0 \
   dance_group:=1 execute_motion:=true max_command_delta:=0.10
 ```
 
@@ -236,7 +261,7 @@ Run wotagei on the real arms:
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
   mode:=real dual:=true dance:=true \
-  left_can_interface:=can0 right_can_interface:=can1 \
+  left_can_interface:=can1 right_can_interface:=can0 \
   dance_group:=2 execute_motion:=true max_command_delta:=0.10
 ```
 
@@ -245,6 +270,6 @@ Run the low `j2 < 0` group on the real arms:
 ```bash
 ros2 launch neroarm_control neroarm.launch.py \
   mode:=real dual:=true dance:=true \
-  left_can_interface:=can0 right_can_interface:=can1 \
+  left_can_interface:=can1 right_can_interface:=can0 \
   dance_group:=4 execute_motion:=true max_command_delta:=0.10
 ```

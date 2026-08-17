@@ -14,6 +14,17 @@ def package_files(relative_dir):
     ]
 
 
+def package_tree(relative_dir):
+    data_files = []
+    for root, _, files in os.walk(relative_dir):
+        if not files:
+            continue
+        source_files = [os.path.join(root, filename) for filename in files]
+        destination = os.path.join("share", package_name, root)
+        data_files.append((destination, source_files))
+    return data_files
+
+
 setup(
     name=package_name,
     version="0.0.0",
@@ -24,7 +35,7 @@ setup(
         (os.path.join("share", package_name, "launch"), package_files("launch")),
         (os.path.join("share", package_name, "config"), package_files("config")),
         (os.path.join("share", package_name, "urdf"), package_files("urdf")),
-    ],
+    ] + package_tree("agx_arm_urdf"),
     install_requires=["setuptools"],
     zip_safe=True,
     maintainer="yang",

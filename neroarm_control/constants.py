@@ -5,6 +5,22 @@ import numpy as np
 
 JOINT_NAMES = [f"joint{i}" for i in range(1, 8)]
 
+REVO2_ACTUATED_JOINT_SUFFIXES = [
+    "thumb_metacarpal_joint",
+    "thumb_proximal_joint",
+    "index_proximal_joint",
+    "middle_proximal_joint",
+    "ring_proximal_joint",
+    "pinky_proximal_joint",
+]
+
+
+def revo2_joint_names(side):
+    if side not in ("left", "right"):
+        return []
+    return [f"{side}_{suffix}" for suffix in REVO2_ACTUATED_JOINT_SUFFIXES]
+
+
 # Nero physical limits for neroarm_control.
 JOINT_LIMITS_DEG = np.asarray([
     [-157.0, 157.0],

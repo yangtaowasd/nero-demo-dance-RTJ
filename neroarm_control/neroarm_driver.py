@@ -13,6 +13,7 @@ from neroarm_control.constants import (
     HOME_JOINTS_RAD,
     IDENTITY_DIRECTION_MATRIX,
     JOINT_NAMES,
+    revo2_joint_names,
 )
 from neroarm_control.joint_math import (
     JointMapper,
@@ -193,8 +194,12 @@ class NeroArmDriver(Node):
 
             joint_msg = JointState()
             joint_msg.header.stamp = self.get_clock().now().to_msg()
-            joint_msg.name = JOINT_NAMES
-            joint_msg.position = motor_joints.astype(float).tolist()
+            hand_joint_names = revo2_joint_names(self.side)
+            joint_msg.name = JOINT_NAMES + hand_joint_names
+            joint_msg.position = (
+                motor_joints.astype(float).tolist()
+                + [0.0] * len(hand_joint_names)
+            )
             self.joint_pub.publish(joint_msg)
 
         except Exception as exc:

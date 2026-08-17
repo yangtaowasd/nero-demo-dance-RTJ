@@ -13,6 +13,7 @@ from neroarm_control.constants import (
     IDENTITY_DIRECTION_MATRIX,
     JOINT_NAMES,
     JOINT_SPEED_LIMITS_RAD_S,
+    revo2_joint_names,
 )
 from neroarm_control.joint_math import (
     JointMapper,
@@ -113,8 +114,12 @@ class NeroArmSim(Node):
 
         msg = JointState()
         msg.header.stamp = self.get_clock().now().to_msg()
-        msg.name = JOINT_NAMES
-        msg.position = self.current_motor_joints.astype(float).tolist()
+        hand_joint_names = revo2_joint_names(self.side)
+        msg.name = JOINT_NAMES + hand_joint_names
+        msg.position = (
+            self.current_motor_joints.astype(float).tolist()
+            + [0.0] * len(hand_joint_names)
+        )
         self.joint_pub.publish(msg)
 
 

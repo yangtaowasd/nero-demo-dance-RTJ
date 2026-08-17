@@ -27,11 +27,14 @@ MOUNTS = {
 }
 
 
-def robot_description():
+def robot_description(side):
+    model_name = f"nero_with_{side}_revo2_description.xacro"
     model = PathJoinSubstitution([
         FindPackageShare("neroarm_control"),
+        "agx_arm_urdf",
+        "nero",
         "urdf",
-        "nero_description.urdf",
+        model_name,
     ])
     return {
         "robot_description": ParameterValue(Command(["xacro ", model]), value_type=str)
@@ -62,7 +65,7 @@ def state_publisher(side):
             package="robot_state_publisher",
             executable="robot_state_publisher",
             namespace=side,
-            parameters=[robot_description(), {"frame_prefix": prefix}],
+            parameters=[robot_description(side), {"frame_prefix": prefix}],
             remappings=[("joint_states", f"/{side}/joint_states")],
             output="screen",
         ),
@@ -269,8 +272,8 @@ def generate_launch_description():
         DeclareLaunchArgument("home_on_shutdown", default_value="true"),
         DeclareLaunchArgument("shutdown_home_timeout", default_value="4.0"),
         DeclareLaunchArgument("shutdown_home_tolerance", default_value="0.03"),
-        DeclareLaunchArgument("left_can_interface", default_value="can0"),
-        DeclareLaunchArgument("right_can_interface", default_value="can1"),
+        DeclareLaunchArgument("left_can_interface", default_value="can1"),
+        DeclareLaunchArgument("right_can_interface", default_value="can0"),
         DeclareLaunchArgument("left_command_topic", default_value="/left/neroarm/command_joints"),
         DeclareLaunchArgument("right_command_topic", default_value="/right/neroarm/command_joints"),
         DeclareLaunchArgument("left_status_topic", default_value="/left/neroarm/status_joints"),
