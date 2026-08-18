@@ -26,6 +26,20 @@ Before launching the drivers, the script configures both CAN interfaces at
 CAN_BITRATE=500000 ./run.sh
 ```
 
+At startup, choose the input backend from the interactive menu:
+
+```text
+1) Keyboard device (/dev/input/event3)
+2) X11 input
+```
+
+For non-interactive startup, select it through the environment:
+
+```bash
+NERO_INPUT_BACKEND=evdev NERO_INPUT_DEVICE=/dev/input/event3 ./run.sh
+NERO_INPUT_BACKEND=x11 DISPLAY=:0 ./run.sh
+```
+
 > **Warning:** `./run.sh` now controls physical hardware. Clear the arm workspace
 > and confirm the CAN mapping before running it.
 

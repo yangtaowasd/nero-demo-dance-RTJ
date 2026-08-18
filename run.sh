@@ -9,6 +9,8 @@ PACKAGE_NAME="neroarm_control"
 ROS_DISTRO_NAME="${ROS_DISTRO:-humble}"
 ROS_SETUP="/opt/ros/${ROS_DISTRO_NAME}/setup.bash"
 CAN_BITRATE="${CAN_BITRATE:-1000000}"
+NERO_INPUT_BACKEND="${NERO_INPUT_BACKEND:-}"
+NERO_INPUT_DEVICE="${NERO_INPUT_DEVICE:-/dev/input/event3}"
 BUILD_PACKAGE=true
 
 # The repository contains tracked bytecode from an older checkout; keep runtime
@@ -31,7 +33,65 @@ Examples:
 Environment:
   ROS_DISTRO       ROS 2 distribution to use (default: humble)
   CAN_BITRATE      CAN bitrate for both arms (default: 1000000)
+  NERO_INPUT_BACKEND  Input backend: evdev or x11 (default: prompt)
+  NERO_INPUT_DEVICE   evdev keyboard path (default: /dev/input/event3)
 EOF
+}
+
+select_input_backend() {
+    local selection
+
+    if [[ -z "${NERO_INPUT_BACKEND}" ]]; then
+        if [[ ! -t 0 ]]; then
+            echo "Error: no interactive terminal is available for input selection." >&2
+            echo "Set NERO_INPUT_BACKEND=evdev or NERO_INPUT_BACKEND=x11." >&2
+            exit 1
+        fi
+
+        echo "Select input backend:"
+        echo "  1) Keyboard device (${NERO_INPUT_DEVICE})"
+        echo "  2) Nomachine input (DISPLAY=${DISPLAY:-:0})"
+        if ! read -r -p "Enter 1 or 2: " selection; then
+            echo "Error: input selection was cancelled." >&2
+            exit 1
+        fi
+        NERO_INPUT_BACKEND="${selection}"
+    fi
+
+    case "${NERO_INPUT_BACKEND,,}" in
+        1|keyboard|evdev)
+            NERO_INPUT_BACKEND="evdev"
+            if [[ ! -e "${NERO_INPUT_DEVICE}" ]]; then
+                echo "Error: input device was not found: ${NERO_INPUT_DEVICE}" >&2
+                exit 1
+            fi
+            if [[ ! -r "${NERO_INPUT_DEVICE}" ]]; then
+                if ! command -v sudo >/dev/null 2>&1; then
+                    echo "Error: ${NERO_INPUT_DEVICE} is not readable and sudo is unavailable." >&2
+                    exit 1
+                fi
+                echo "Granting read access to ${NERO_INPUT_DEVICE}..."
+                sudo chmod a+r "${NERO_INPUT_DEVICE}"
+            fi
+            echo "Input backend: keyboard (${NERO_INPUT_DEVICE})"
+            ;;
+        2|x11)
+            NERO_INPUT_BACKEND="x11"
+            export DISPLAY="${DISPLAY:-:0}"
+            if command -v xdpyinfo >/dev/null 2>&1 \
+                && ! xdpyinfo -display "${DISPLAY}" >/dev/null 2>&1; then
+                echo "Error: cannot connect to X11 display ${DISPLAY}." >&2
+                exit 1
+            fi
+            echo "Input backend: X11 (DISPLAY=${DISPLAY})"
+            ;;
+        *)
+            echo "Error: NERO_INPUT_BACKEND must be evdev or x11." >&2
+            exit 1
+            ;;
+    esac
+
+    export NERO_INPUT_BACKEND NERO_INPUT_DEVICE
 }
 
 LAUNCH_ARGS=()
@@ -49,6 +109,8 @@ for argument in "$@"; do
             ;;
     esac
 done
+
+select_input_backend
 
 if [[ ! -f "${ROS_SETUP}" ]]; then
     echo "Error: ROS 2 setup file not found: ${ROS_SETUP}" >&2
